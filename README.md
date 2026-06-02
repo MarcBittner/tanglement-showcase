@@ -10,6 +10,7 @@ Founding engineer. I authored the architecture and the full multi-section techni
 ## In this showcase
 - **[`docs/spec/`](docs/spec/)** — the technical specification: system overview, architecture, routing, security, performance, protocols, API, implementation, testing, operations, and the development plan (incl. **Chord DHT** + **NAT-traversal** strategy).
 - **[`demo-site/`](demo-site/)** — the public teaser site (Next.js).
+- **Code sample** — [`code/git-encrypt/`](code/git-encrypt/): a self-contained, stdlib-only Go CLI (transparent git file encryption, ECDH/ECDSA).
 - **Pitch deck** — [`Tanglement.ai-Pitch-Deck.pdf`](Tanglement.ai-Pitch-Deck.pdf) (viewable) · [`.pptx`](Tanglement.ai-Pitch-Deck.pptx) source.
 
 *(The production backend codebase is private; this is a curated showcase of the design and public-facing pieces.)*
