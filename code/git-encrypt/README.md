@@ -1,13 +1,32 @@
 # git-encrypt
 
-A self-contained Go CLI from **Tanglement.ai** for transparent, key-based file encryption in a git workflow — built **entirely on the Go standard library** (no external dependencies). It derives a shared secret via ECDH over ECDSA (P-256) keys (with RSA key support), and carries versioned encryption metadata so encrypted blobs are self-describing.
+A Go CLI from **Tanglement.ai** for key-based encryption of the tracked files in a git working tree. Encryption is AES-256-GCM; the data key comes from ECDH (ECDSA and Ed25519 keys) or is wrapped with RSA-OAEP (RSA keys). Each file carries a small self-describing header.
 
-Representative of the kind of small, dependency-free systems tooling I write. Part of the [Tanglement.ai showcase](../../).
+Part of the [Tanglement.ai showcase](../../).
 
-## Build & run
+## Keys
+Standard `ssh-keygen` keys work as they are (OpenSSH format), as do PEM keys. Supported types: RSA, ECDSA, Ed25519. Passphrase-protected keys are not supported.
+
 ```bash
-go build -o git-encrypt .
-./git-encrypt -h
+ssh-keygen -t ed25519 -N "" -f ./demo-key
 ```
 
-*~480 LOC, single file, standard library only.*
+## Safety
+- Run it from the **root of a git repository**; it refuses anywhere else.
+- It only rewrites **tracked files** (`git ls-files`). Untracked files and anything outside the repository are never touched. Pass explicit paths to narrow it further.
+- It rewrites files in place. Commit or back up first.
+
+## Build, test, run
+```bash
+go build -o git-encrypt .
+go test ./...
+
+cd /path/to/repo
+git-encrypt --key ~/demo-key --operation encrypt            # all tracked files
+git-encrypt --key ~/demo-key --operation encrypt path/a.txt # named tracked files only
+git-encrypt --key ~/demo-key --operation decrypt
+```
+
+`encrypt` writes `.encrypted_metadata.json` (key fingerprint, file count); `decrypt` checks the fingerprint, restores the files and removes it. The tests cover a round trip for RSA, ECDSA and Ed25519 keys, refusal outside a repo root, and untracked files staying untouched.
+
+Dependency: `golang.org/x/crypto/ssh` for OpenSSH key parsing; everything else is the standard library.

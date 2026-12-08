@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  git-encrypt:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code/git-encrypt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: code/git-encrypt/go.mod
+          cache-dependency-path: code/git-encrypt/go.sum
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./...
+
+  demo-site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/db
