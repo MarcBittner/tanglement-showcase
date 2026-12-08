@@ -3,7 +3,7 @@
 **Public work showcase by Marc Bittner (founding engineer).** Architecture & spec, the demo site, and the pitch, the engineering, not the production codebase.
 
 ## Live work
-Recent engineering, running now: **[ai-portfolio](https://github.com/MarcBittner/ai-portfolio)** is a collection of 34 projects with 255 live demos, each with a public `/health` endpoint. A sample:
+Recent engineering, running now: **[ai-portfolio](https://github.com/MarcBittner/ai-portfolio)** is a collection of working projects, most with a live demo and a public `/health` endpoint. A sample:
 
 - [computer-use-desktop-sandbox](https://computer-use-desktop-sandbox.demo.tanglement.ai)
 - [dc-copilot](https://dc-copilot.demo.tanglement.ai)
